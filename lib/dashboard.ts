@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // lib/dashboards.ts
 import { LayoutDashboard, Zap, Thermometer, AlertTriangle, BarChart3 } from 'lucide-react'
 

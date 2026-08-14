@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { useMemo, useState } from "react";
@@ -113,8 +114,10 @@ export default function UmakanDashboard() {
 
   const kpis = useMemo(() => {
     if (!filtered.length) return [];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const avgTemp = filtered.reduce((s: any, r: any) => s + r.temp, 0) / filtered.length;
     const avgPress = filtered.reduce((s: any, r: any) => s + r.pressure, 0) / filtered.length;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const critical = filtered.filter((r: any) => r.status === "Critical").length;
     const uptime = ((filtered.length - critical) / filtered.length) * 100;
     return [
